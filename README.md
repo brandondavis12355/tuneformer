@@ -1,12 +1,37 @@
-# tuneformer
+<p align="center">
+  <img src="assets/banner.svg" alt="tuneformer: Intune to Terraform, read-only" width="100%">
+</p>
 
-**Intune ➜ Terraform, read-only.** tuneformer takes a snapshot of an Intune tenant and turns it into a Terraform
-project for the `microsoft365wp` provider: one file per resource type, import blocks for every object, and
-references between objects (assignment filters, role definitions, app categories) wired up.
+<p align="center">
+  <b>Take a read-only snapshot of a Microsoft Intune tenant and turn it into a Terraform project.</b>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-39FF14?style=flat-square&labelColor=0B1526"></a>
+  <img alt="Go 1.27+" src="https://img.shields.io/badge/go-1.27%2B-0078D4?style=flat-square&logo=go&logoColor=white&labelColor=0B1526">
+  <img alt="Terraform 1.5+" src="https://img.shields.io/badge/terraform-1.5%2B-50B4F5?style=flat-square&logo=terraform&logoColor=white&labelColor=0B1526">
+  <img alt="Microsoft Graph: read-only" src="https://img.shields.io/badge/MS%20Graph-read--only-00458C?style=flat-square&labelColor=0B1526">
+  <img alt="No Go dependencies" src="https://img.shields.io/badge/dependencies-stdlib%20only-8C96A5?style=flat-square&labelColor=0B1526">
+</p>
+
+<p align="center">
+  <a href="#build">Build</a> ·
+  <a href="#set-up-the-graph-app-registration">Set up</a> ·
+  <a href="#use">Use</a> ·
+  <a href="#what-you-get">What you get</a> ·
+  <a href="#coverage">Coverage</a> ·
+  <a href="#troubleshooting-logs">Logs</a>
+</p>
+
+tuneformer writes a project for the `microsoft365wp` provider: one file per resource type, import blocks for every
+object, and references between objects (assignment filters, role definitions, app categories) wired up.
 
 It works like [jamformer](https://github.com/Jamf-Concepts/jamformer) does for Jamf: it discovers objects, writes
-`import {}` blocks, lets `terraform plan -generate-config-out` write the configuration, then cleans it up. It's
-written from scratch and contains no jamformer code.
+`import {}` blocks, lets `terraform plan -generate-config-out` write the configuration, then cleans it up.
+
+<p align="center">
+  <img src="assets/menu.svg" alt="The tuneformer main menu in a terminal" width="760">
+</p>
 
 > Treat the output as a first draft for learning, review, migration planning or drift comparison. It isn't
 > production-ready infrastructure as code until a person has reviewed names, secrets, assignments and references.
