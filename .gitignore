@@ -1,0 +1,8 @@
+/tuneformer
+/out/
+/intune-export*/
+*.tfstate*
+.terraform/
+.terraform.lock.hcl
+.DS_Store
+/logs/
